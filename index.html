@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Azure Search Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ─── LEFT PANEL: Services ─────────────────────────────────────────── -->
+  <aside id="panel-left">
+    <h2>Services</h2>
+
+    <div class="field">
+      <label for="inp-endpoint">Endpoint</label>
+      <input id="inp-endpoint" type="url" placeholder="https://myservice.search.windows.net" spellcheck="false" />
+    </div>
+    <div class="field">
+      <label for="inp-apikey">API Key</label>
+      <input id="inp-apikey" type="password" placeholder="admin or query key" spellcheck="false" />
+    </div>
+    <button id="btn-connect" class="btn primary">Connect</button>
+
+    <hr />
+
+    <div class="field">
+      <label for="sel-index">Index</label>
+      <select id="sel-index" disabled>
+        <option value="">— connect first —</option>
+      </select>
+    </div>
+
+    <div id="index-info" class="muted" style="display:none">
+      <span id="index-field-count"></span> fields
+    </div>
+
+    <hr />
+
+    <h3>AI Assistant</h3>
+    <div class="field">
+      <label for="inp-deepinfra">DeepInfra API Key</label>
+      <input id="inp-deepinfra" type="password" placeholder="your DeepInfra key" spellcheck="false" />
+    </div>
+    <div class="field">
+      <label for="inp-ai-prompt">Describe your query</label>
+      <textarea id="inp-ai-prompt" rows="4" placeholder="e.g. Find all hotels with rating > 4 near Seattle, return name and rating"></textarea>
+    </div>
+    <button id="btn-ai" class="btn accent" disabled>✨ Generate Query</button>
+
+    <hr />
+    <div id="status-bar" class="muted">Ready</div>
+  </aside>
+
+  <!-- ─── MIDDLE PANEL: Query ──────────────────────────────────────────── -->
+  <main id="panel-middle">
+    <div class="panel-header">
+      <h2>Query Body <span class="muted">(POST /docs/search)</span></h2>
+      <button id="btn-run" class="btn primary" disabled>▶ Run Query</button>
+    </div>
+    <textarea id="query-editor" spellcheck="false">{
+  "search": "*",
+  "top": 10
+}</textarea>
+  </main>
+
+  <!-- ─── RIGHT PANEL: Results ─────────────────────────────────────────── -->
+  <section id="panel-right">
+    <div class="panel-header">
+      <h2>Results</h2>
+      <span id="result-meta" class="muted"></span>
+    </div>
+    <pre id="result-json"></pre>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

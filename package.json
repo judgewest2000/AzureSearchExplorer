@@ -1,0 +1,15 @@
+{
+  "name": "az-search-explorer",
+  "version": "1.0.0",
+  "description": "Azure Search Explorer – browse indexes and run queries with AI assistance",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": ["azure", "search", "electron", "explorer"],
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^28.1.0"
+  }
+}
